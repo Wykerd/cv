@@ -39,13 +39,34 @@ make watch     # auto-rebuild whenever the YAML changes
 make clean     # remove rendercv_output/
 ```
 
-## Continuous rendering
+## Continuous rendering & publishing
 
-`.github/workflows/render.yml` re-renders the CV on every push that touches the YAML
-(and on demand via the Actions tab). Each run uploads the built PDF as a workflow
-artifact named **cv-pdf**, downloadable from the run's summary page. This means the
-repo's commit history doubles as a full change log of the CV, with a matching built
-PDF for every version.
+`.github/workflows/render.yml` runs on every push that touches the source (and on demand
+via the Actions tab). Each run:
+
+1. Renders the CV with RenderCV.
+2. Uploads the PDF as a workflow artifact named **cv-pdf** (downloadable from the run summary).
+3. Publishes a landing page (`site/index.html`, which embeds the PDF) plus the PDF itself to
+   **GitHub Pages**, giving a stable public link.
+
+So the commit history doubles as a change log, with both a built PDF per version and a
+permanent "latest CV" URL.
+
+### One-time setup to enable the public link
+
+GitHub Pages must be switched on once, in the repo:
+
+1. Push this repo to GitHub.
+2. Go to **Settings → Pages**.
+3. Under **Build and deployment → Source**, choose **GitHub Actions**.
+
+After the next push (or a manual run from the Actions tab), the CV is live at:
+
+- Landing page: `https://wykerd.github.io/<repo-name>/`
+- Direct PDF: `https://wykerd.github.io/<repo-name>/Daniel_Wykerd_CV.pdf`
+
+(Pages is free for public repos. The published PDF is renamed to a plain-ASCII filename so
+the URL has no encoding issues.)
 
 ## Editing notes
 
@@ -72,7 +93,9 @@ the matching version tag, then re-render and check the layout.
 ├── Makefile                   # convenience commands
 ├── README.md
 ├── CLAUDE.md                  # context + conventions for working with Claude
+├── site/
+│   └── index.html             # GitHub Pages landing page (embeds the PDF)
 ├── .gitignore
 └── .github/workflows/
-    └── render.yml             # auto-render PDF on push
+    └── render.yml             # render + publish to GitHub Pages on push
 ```

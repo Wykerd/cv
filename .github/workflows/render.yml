@@ -1,19 +1,32 @@
-name: Render CV
+name: Render & Publish CV
 
-# Rebuilds the CV PDF whenever the YAML (or this workflow) changes,
-# and on demand from the Actions tab. The rendered PDF is uploaded as a
-# downloadable build artifact on each run.
+# Renders the CV on every push that changes the source, publishes it to
+# GitHub Pages (a stable public URL), and also keeps the PDF as a downloadable
+# build artifact for each run. Also runnable on demand from the Actions tab.
 on:
   push:
+    branches: [main]
     paths:
       - "**.yaml"
       - "**.yml"
       - "requirements.txt"
+      - "site/**"
       - ".github/workflows/render.yml"
   workflow_dispatch:
 
+# Permissions required by the GitHub Pages deployment.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow one concurrent Pages deployment.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
-  render:
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -31,9 +44,31 @@ jobs:
       - name: Render CV
         run: rendercv render Daniel_Wykerd_CV.yaml
 
-      - name: Upload rendered PDF
+      - name: Assemble site
+        run: |
+          mkdir -p public
+          cp rendercv_output/*.pdf public/Daniel_Wykerd_CV.pdf
+          cp site/index.html public/index.html
+
+      - name: Upload PDF as build artifact
         uses: actions/upload-artifact@v4
         with:
           name: cv-pdf
-          path: rendercv_output/*.pdf
+          path: public/Daniel_Wykerd_CV.pdf
           if-no-files-found: error
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

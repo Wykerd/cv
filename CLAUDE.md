@@ -80,8 +80,9 @@ These are deliberate and matter more than making the CV sound impressive:
 ├── Makefile                       # convenience commands
 ├── README.md                      # human-facing setup + usage
 ├── CLAUDE.md                      # this file
+├── site/index.html                # GitHub Pages landing page (embeds the PDF)
 ├── .gitignore
-└── .github/workflows/render.yml   # auto-render PDF on push
+└── .github/workflows/render.yml   # render + publish to GitHub Pages on push
 ```
 
 ## References
