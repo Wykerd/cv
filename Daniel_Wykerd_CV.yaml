@@ -1,0 +1,112 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/rendercv/rendercv/refs/tags/v2.8/schema.json
+cv:
+  name: Daniël Wykerd
+  location: Johannesburg, South Africa
+  email: daniel@wykerd.dev
+  website: https://wykerd.dev
+  social_networks:
+    - network: LinkedIn
+      username: wykerd
+    - network: GitHub
+      username: Wykerd
+  sections:
+    education:
+      - institution: Georgia Institute of Technology
+        area: Computer Science
+        degree: MSc
+        location: Online
+        start_date: 2026-01
+        end_date: present
+        highlights:
+          - 'Relevant coursework: Graduate Introduction to Operating Systems (A), Computer Networks.'
+      - institution: Stellenbosch University
+        area: Electrical and Electronic Engineering
+        degree: BEng
+        location: Stellenbosch, ZA
+        start_date: 2021-02
+        end_date: 2024-12
+        highlights:
+          # Your PDF linked "click for transcript" here — drop the real URL into the
+          # markdown link below to make it clickable, or delete the link to leave plain text.
+          - 'Grade average: 83%, *Cum Laude* ([transcript](TRANSCRIPT_URL_HERE))'
+          - 'Relevant coursework: Intro to Programming, Object-Oriented Programming, Computer Systems (boolean logic, processor architecture, microcontroller architecture, embedded communication protocols), Embedded Design Project, Digital Signal Processing (z-transform, Fourier, DFT, FFT, convolution), Intro to Deep Learning (MLP, CNN, RNN), Machine Learning (PCA, LDA, supervised/unsupervised clustering, HMMs).'
+    experience:
+      - company: fibertime
+        position: Software Engineer
+        location: Stellenbosch, ZA
+        start_date: 2026-01
+        end_date: present
+        highlights:
+          # TODO (highest-value add): who uses it now? e.g. "...now used by ~N teams across the business"
+          - Rebuilt and took ownership of the core of an inherited proof-of-concept BI dashboard platform, turning it into a more robust, maintainable, and interactive tool for business users.
+          - Re-architected the custom dashboard engine — a system that composes dashboards from pluggable, multi-source data backends — to support richer interactivity and new visualizations.
+          - Extended the engine's data layer by integrating ClickHouse as a new source alongside the existing PostgreSQL backends, within an architecture designed to support arbitrary data sources.
+          - Proactively gathered informal feedback from business users to identify and ship the features they actually needed, in the absence of a formal product spec.
+      - company: Hatch
+        position: Junior Electrical Engineer (Control & Instrumentation)
+        location: Johannesburg, ZA
+        start_date: 2025-04
+        end_date: 2025-12
+        highlights:
+          - Automated design-software workflows and configuration using Visual Basic scripting.
+          - Built Python scripts to streamline report generation.
+          - Collaborated across interdisciplinary engineering teams to deliver work on large-scale industrial projects.
+          - Produced instrumentation diagram designs (loops, terminations, and P&IDs) in Siemens COMOS.
+      - company: Isisekelo Training Solutions
+        position: Full-Stack Software Engineer (Contract)
+        location: Remote
+        start_date: 2025-03
+        end_date: 2025-09
+        highlights:
+          # TODO: scale of the LMS? e.g. "...supporting N courses / N students"
+          - Built an SMME business-development platform for the client alongside two other engineers.
+          - Developed a learning management system (LMS) with course-material uploads and viewing.
+          - Built an administration console for course management, student enrollment, and assignment grading.
+          - Supported the project under a service-level agreement (SLA) with the client.
+      - company: Self-employed
+        position: Freelance Full-Stack Software Engineer
+        location: Remote
+        start_date: 2019-10
+        end_date: 2025-12
+        highlights:
+          - Worked directly with clients to scope requirements and incorporate feedback.
+          - Built production-grade applications using modern web standards and technologies.
+          - Maintained databases and production deployments for web platforms.
+          - Built integrations with third-party services.
+    projects:
+      - name: '[State Mirroring Across Spatial Partitions Using Spatial Publish/Subscribe](https://storage.wykerd.dev/undergradcapstone-report.pdf)'
+        date:
+        start_date:
+        end_date:
+        highlights:
+          - Final-year BEng project investigating a novel approach to state mirroring in zone-based distributed virtual environments using spatial publish/subscribe.
+          - Built on and extended existing research in massive multi-user virtual environments, supervised by Prof. H.A. Engelbrecht.
+          - 'Tools and skills: Java, Python, NodeJS, Git, report writing, research.'
+      - name: '[One Stop Domestic Employment Platform](https://onestopdomestic.co.za)'
+        date:
+        start_date:
+        end_date:
+        highlights:
+          - Sole developer contracted to build a platform for users to find a housekeeper for hire suited to their needs.
+          - Built full-stack from the ground up, with advanced SQL-based tag and geographic filtering, a recurring-payment system, task scheduling, a mobile app for workers, and a staff management interface.
+          - 'Tools and skills: NodeJS, React Native, NextJS, Vercel, PostgreSQL, Git, Docker, client interaction, UI/UX.'
+      - name: '[React AV](https://react-av.wykerd.dev)'
+        date:
+        start_date:
+        end_date:
+        highlights:
+          - Designed an open-source library ([github.com/Wykerd/react-av](https://github.com/Wykerd/react-av)) for developers building web video and audio playback experiences, published on NPM for collaboration.
+          - Implemented a WebVTT parsing and rendering module that follows the W3C standards documents exactly.
+          - Built a subtitle-editing interface that outputs compliant WebVTT and works on both mobile and desktop.
+          - 'Tools and skills: ReactJS, standards implementation, developer experience, package publishing, open source.'
+    technologies:
+      - label: Languages
+        details: C, C++, C#, Java, Python, JavaScript, TypeScript, SQL, Delphi/Pascal, Visual Basic
+      - label: Technologies
+        details: STM32, Arduino/ESP32, PostgreSQL, ClickHouse, LangChain, React, Expo, NextJS, NestJS
+design:
+  theme: engineeringresumes
+locale:
+  language: english
+settings:
+  current_date: today

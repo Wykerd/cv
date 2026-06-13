@@ -1,0 +1,16 @@
+# RenderCV build output (regenerated from the YAML; the CI workflow rebuilds it)
+rendercv_output/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.python-version
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

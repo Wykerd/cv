@@ -1,0 +1,4 @@
+# RenderCV with all extras (Typst rendering, PNG/HTML output, etc.)
+# Pinned to the version this CV was authored and validated against.
+# To upgrade later, bump this and update the `$schema` line at the top of the YAML.
+rendercv[full]==2.8

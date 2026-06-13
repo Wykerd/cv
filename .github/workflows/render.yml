@@ -1,0 +1,39 @@
+name: Render CV
+
+# Rebuilds the CV PDF whenever the YAML (or this workflow) changes,
+# and on demand from the Actions tab. The rendered PDF is uploaded as a
+# downloadable build artifact on each run.
+on:
+  push:
+    paths:
+      - "**.yaml"
+      - "**.yml"
+      - "requirements.txt"
+      - ".github/workflows/render.yml"
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Render CV
+        run: rendercv render Daniel_Wykerd_CV.yaml
+
+      - name: Upload rendered PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: cv-pdf
+          path: rendercv_output/*.pdf
+          if-no-files-found: error
